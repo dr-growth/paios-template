@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "generated": null,
+  "relationships": [],
+  "hierarchy": null,
+  "notes": "This file maps connections between entities. Relationship types: depends-on, evolved-from, duplicates, relates-to, works-on, uses, implements."
+}

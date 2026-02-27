@@ -1,0 +1,50 @@
+# /daily-brief — Daily Accountability Agent (Example)
+
+Rename to `daily-brief.md` and move to `commands/` to activate.
+
+This is an example of a domain-specific command. Customize for your workflow.
+
+## Usage
+
+`/daily-brief`
+
+## What It Does
+
+1. Check today's meetings/calendar
+2. Review active projects for staleness
+3. Extract action items and decisions from recent conversations
+4. Generate a daily summary:
+   - What moved today
+   - What's stuck
+   - What's new
+   - Delegation status
+   - Priority shifts
+
+## Output Format
+
+```
+DAILY BRIEF — [date]
+====================
+
+MOVED TODAY:
+- [Project]: [what changed]
+
+NEW:
+- [New project or task identified]
+
+STUCK (no mention in 5+ days):
+- [Project]: last discussed [date], [N] open tasks
+
+DELEGATION STATUS:
+- [Person]: [N] open tasks, [oldest task age]
+
+PRIORITY SHIFT:
+- [Project] discussed in [N] meetings this week
+```
+
+## Customization
+
+- Connect to your calendar MCP for meeting data
+- Connect to Slack/Notion for conversation data
+- Adjust staleness threshold (default: 5 days)
+- Add team-specific delegation tracking

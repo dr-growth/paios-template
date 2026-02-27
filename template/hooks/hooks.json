@@ -1,0 +1,63 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node __PAIOS_ROOT__/hooks/scripts/suggest-compact.js"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node __PAIOS_ROOT__/hooks/scripts/session-start.js"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node __PAIOS_ROOT__/hooks/scripts/pre-compact.js"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node __PAIOS_ROOT__/hooks/scripts/check-changelog.js"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node __PAIOS_ROOT__/hooks/scripts/session-end.js"
+          },
+          {
+            "type": "command",
+            "command": "node __PAIOS_ROOT__/hooks/scripts/evaluate-session.js"
+          }
+        ]
+      }
+    ]
+  }
+}

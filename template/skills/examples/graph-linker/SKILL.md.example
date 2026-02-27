@@ -1,0 +1,28 @@
+---
+name: graph-linker
+description: Maintain cross-references between related files based on knowledge graph relationships
+triggers:
+  - After new content is added to knowledge base
+  - After graph ingest discovers new relationships
+  - Periodic cross-reference maintenance
+---
+
+# Graph Linker (Example Skill)
+
+This is an example skill you can customize. It demonstrates how to build a skill that maintains cross-references across your knowledge base.
+
+## When to Use
+- After adding new content that relates to existing files
+- After the knowledge graph identifies new entity connections
+- During periodic maintenance to ensure all cross-references are current
+
+## Process
+1. Query knowledge graph for entities shared between files
+2. For each shared entity, check if cross-references exist
+3. Add missing cross-references (as links, tags, or references)
+4. Verify all existing cross-references still valid
+
+## Customization
+- Define your cross-reference format (wiki-links, markdown links, tags)
+- Set threshold for when to add references (shared entity count)
+- Configure which file types to scan

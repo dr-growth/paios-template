@@ -1,0 +1,35 @@
+# /e2e — E2E Test Generation (Example)
+
+Rename to `e2e.md` and move to `commands/` to activate.
+
+## Usage
+
+`/e2e [url-or-project-path]`
+
+## What It Does
+
+1. Detect the web application framework
+2. Check if Playwright is installed (suggest installation if not)
+3. Generate test structure:
+   ```
+   tests/
+   ├── pages/         <- Page Objects
+   ├── fixtures/      <- Test data
+   └── specs/         <- Test specifications
+   ```
+4. Write smoke tests (page loads, critical elements visible, no console errors)
+5. Write functional tests (user flows, form submissions, calculations)
+6. Run tests and report results
+
+## Test Categories
+
+- **Smoke**: Page loads, critical elements visible
+- **Functional**: User flows complete correctly
+- **Accessibility**: Keyboard nav, screen reader labels, contrast
+
+## Rules
+
+- Test against dev server, never production
+- Don't share state between tests
+- Screenshots on failure
+- Retry twice before failing for flaky test resilience

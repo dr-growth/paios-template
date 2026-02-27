@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "generated": null,
+  "entities": {
+    "people": [],
+    "tools": [],
+    "frameworks": [],
+    "decisions": [],
+    "organizations": [],
+    "projects": []
+  },
+  "notes": "This file is populated by Phase 0 entity extraction. Each entity includes name, type, domain tag (work/personal/transferable), and confidence score."
+}

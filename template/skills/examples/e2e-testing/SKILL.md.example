@@ -1,0 +1,31 @@
+---
+name: e2e-testing
+description: Generate and run Playwright E2E tests for web applications
+triggers:
+  - New web application or page created
+  - UI changes that need regression testing
+  - Before deploying web deliverables
+---
+
+# E2E Testing (Example Skill)
+
+This is an example skill you can customize. It wraps the e2e-runner agent with your project-specific conventions.
+
+## Test Structure
+```
+tests/
+├── pages/          <- Page Objects (selectors + actions)
+├── fixtures/       <- Test data
+└── specs/          <- Test specs (smoke, functional, a11y)
+```
+
+## Categories
+- **Smoke:** Page loads, critical elements visible, no console errors
+- **Functional:** User flows, form submissions, calculations
+- **Accessibility:** Keyboard nav, ARIA labels, contrast
+
+## Customization
+- Add your app-specific page objects
+- Define your test data fixtures
+- Set your accessibility standards (WCAG level)
+- Configure CI/CD integration

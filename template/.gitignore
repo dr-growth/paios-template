@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.next/
+dist/
+build/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build artifacts
+*.app/
+
+# Cloned external repos (add your own)
+# reference/everything-claude-code/
+
+# Large archives (add paths to large personal archives)
+# personal/archive/
