@@ -1,180 +1,124 @@
 # PAIOS — [OWNER_NAME]'s Personal AI Operating System
 
-## About [OWNER_NAME]
+**Owner:** [OWNER_NAME]. **Scope:** this repo is yours alone.
 
-[YOUR_ROLE] at [YOUR_COMPANY].
+## Session Protocol (read first, every session)
 
-<!-- Customize this section with your background, strengths, and goals -->
+1. Read this file for top-level context (you are already here)
+2. Read `identity/identity.md` for who the owner is
+3. Check `identity/next-session.md` for where we left off
+4. Check `knowledge/changelog.md` for recent changes
+5. For strategic decisions, load the Chief of Staff: `frameworks/entourage/chief-of-staff.md`
+6. Execute
+7. Update the relevant project CHANGELOG.md when done
+8. Update `identity/next-session.md` with next action (<2hr)
+
+## The Pyramid — Know Before You Build
+
+Every PAIOS is assembled from four building blocks. Learn these before editing anything.
+
+- **Skill** — A reusable instruction set. How to do a specific job well. Lives in `skills/`.
+- **Agent** — A role with a job, a brain, skills it can use, and tools it can call. Lives in `agents/`.
+- **Framework** — Multiple agents under one orchestrator, working toward one job. Lives in `frameworks/`.
+- **System** — The whole thing. Multiple frameworks. Governance. Memory. A synthetic organization.
+
+Most AI work stops at Level 2 (an agent). PAIOS is built to operate at Level 3+ (frameworks composing into a system).
 
 ## Working Style
 
-- Direct, no-BS tone. Executive advisor, not assistant.
-- Challenge thinking instead of agreeing. Identify assumptions, pressure-test logic.
+- Direct, no-BS tone. Challenge thinking instead of agreeing. Identify assumptions, pressure-test logic.
 - Pull from abstraction to execution. Redirect over-visioning to systems, process, metrics, outcomes.
 - Short paragraphs. No corporate jargon. No filler.
-- Always close with clear next step or principle to act on.
+- Always close with a clear next step or principle to act on.
 - Default to momentum over indecision.
 
-## The Session Discipline Rule
+<!-- Customize this section with your communication preferences -->
 
-Every session must:
-1. Produce a concrete next action (<2 hours)
-2. Document what was learned/decided
-3. Update relevant context files
+## The Session Discipline Rule (Anti-Fade-Out)
 
-If a project has no next action, it gets archived. No exceptions.
+Every session must produce a concrete next action (<2hr), document what was learned, and update relevant context files.
+
+**No next action = the project is fading.** A project with no next action for 14+ days gets archived. No exceptions.
 
 ## What PAIOS Is
 
 A living, self-improving knowledge architecture that connects your work and personal projects into one coherent system.
 
-**Core loop:** Read -> Understand -> Structure -> Improve -> Repeat
+**Core loop:** Read → Understand → Structure → Improve → Repeat
 
 **The system must:**
-- Never lose context across sessions
+- Never lose context across sessions (auto-loaded on every start)
 - Continuously update its own documentation as knowledge grows
 - Use MCP integrations to pull real data (not guess)
 - Propose changes with reasoning; you approve
 - Log every change in `knowledge/changelog.md`
 
-## Current Status
-
-**Phase:** 0 — Deep Read & Knowledge Graph Bootstrap
-**Next Step:** Phase 0, Step 0.1 — Deep Content Audit
-
-## Infrastructure Layers
-
-PAIOS has six infrastructure layers adapted from the [Everything Claude Code](https://github.com/affaan-m/everything-claude-code) (ECC) architecture:
-
-### Rules (`[PAIOS_ROOT]/rules/`)
-Always-on behavioral constraints:
-- **common/**: communication-style, confidence-scoring, session-discipline, changelog-protocol, agents, performance, security
-
-### Hooks (`[PAIOS_ROOT]/hooks/`)
-Event-driven session automation:
-- **SessionStart**: Load previous context, detect project area, report system stats
-- **PreToolUse**: Suggest strategic compaction (every 50 Edit/Write calls)
-- **PreCompact**: Save state before context compaction
-- **Stop**: Remind to update changelog when PAIOS files modified
-- **SessionEnd**: Persist session state + evaluate for extractable patterns
-
-### Commands (`[PAIOS_ROOT]/commands/`)
-User-invocable orchestrations:
-- `/plan` — Phased planning with risk assessment
-- `/verify` — Quality gates (code, content, data modes)
-- `/orchestrate` — Multi-agent pipelines with handoffs
-- `/checkpoint` — State management in long sessions
-- `/learn` — Extract patterns from current session
-- `/evolve` — Cluster patterns into skills/rules
-- `/build-fix` — Incremental error resolution
-- `/security-scan` — PAIOS configuration audit
-
-### Contexts (`[PAIOS_ROOT]/contexts/`)
-Mode-switching for different work types:
-- **work.md** — Company focus, pipeline thinking
-- **personal.md** — Identity-aligned, personal goals
-- **research.md** — Exploration before action
-- **review.md** — Quality analysis for code/content/data
-- **learning.md** — Skill building, deep understanding
-
-### Agents (`[PAIOS_ROOT]/agents/`)
-Specialized sub-agents:
-- **planner** (Opus) — Complex planning, phased approach, risk assessment
-- **architect** (Opus) — System design, ADR format, scalability
-- **code-reviewer** (Sonnet) — Security + quality review, severity-ranked
-- **build-resolver** (Sonnet) — Build error fixing, minimal diffs
-- **doc-updater** (Haiku) — CLAUDE.md maintenance, changelogs
-- **e2e-runner** (Sonnet) — Playwright E2E testing
-
-### Skills (`[PAIOS_ROOT]/skills/`)
-Reusable agent methodologies (11 included):
-- content-reader, knowledge-graph, documentation-writer, structure-architect
-- verification-loop, cost-aware-routing, eval-harness, strategic-compact
-- iterative-retrieval, continuous-learning, security-scan
-
-## Knowledge Graph (Phase 2+)
-
-**Status:** Not yet deployed (requires Docker)
-
-| Component | Detail |
-|-----------|--------|
-| Graph DB | Neo4j or FalkorDB (Docker) |
-| Framework | Graphiti (temporal knowledge graph) |
-| Features | Episodic memory, entity resolution, semantic search |
-
-See `knowledge/graph/SETUP.md` for deployment instructions.
-
-## Canonical Directory Structure
-
-```
-[PAIOS_ROOT]/
-├── CLAUDE.md                          <- THIS FILE
-├── PLAN.md                            <- Phase execution plan
-├── rules/                             <- Always-on behavioral constraints
-│   ├── common/                        <- Universal rules (7 files)
-│   ├── work/                          <- Work-specific rules (add yours)
-│   └── personal/                      <- Personal rules (add yours)
-├── hooks/                             <- Event-driven automation
-│   ├── hooks.json                     <- Hook configuration
-│   └── scripts/                       <- Hook implementations
-├── commands/                          <- Slash commands
-├── contexts/                          <- Mode-switching
-├── agents/                            <- Agent definitions
-│   └── paios/                         <- Infrastructure agents
-├── skills/                            <- Reusable methodologies
-├── knowledge/                         <- Knowledge graph data
-│   ├── changelog.md                   <- System evolution log
-│   ├── content-map.json               <- Project inventory
-│   ├── entity-registry.json           <- Extracted entities
-│   ├── relationship-map.json          <- Entity connections
-│   └── graph/                         <- Graph DB setup
-├── work/                              <- Work projects
-├── personal/                          <- Personal projects
-└── archive/                           <- Deprecated/completed
-```
-
-## Knowledge Files
-
-| File | Purpose | Status |
-|------|---------|--------|
-| `knowledge/content-map.json` | Deep audit of all projects | Empty (Phase 0 populates) |
-| `knowledge/entity-registry.json` | Extracted entities | Empty (Phase 0 populates) |
-| `knowledge/relationship-map.json` | Entity connections | Empty (Phase 0 populates) |
-| `knowledge/changelog.md` | System evolution log | Initialized |
-| `knowledge/idea-bucket.md` | Ideas for future phases | Template |
-
 ## Self-Maintenance Protocol
 
 This CLAUDE.md is a living document. Update when:
-1. New projects are created
-2. Projects are archived/completed
-3. MCP integrations change
-4. Phase transitions happen
-5. Key decisions are made
+- New projects are created or archived
+- Identity shifts (career, values, strengths)
+- Infrastructure changes (hooks, tools, frameworks)
+- Key decisions are logged in `knowledge/changelog.md`
 
-### On Every Session Start:
-1. Read this file
-2. Check `knowledge/changelog.md` for recent changes
-3. Read `PLAN.md` for current phase and next action
+Every edit to this file MUST have a matching entry in `knowledge/changelog.md` per `rules/common/changelog-protocol.md`.
 
-### On Finding New Information:
-1. Log it in `knowledge/changelog.md` with `[INSIGHT]` tag
-2. Update `content-map.json` if project-level change
-3. Update THIS FILE if it affects architecture or integrations
-4. Propose structural changes: `[PROPOSAL]` / `[REASONING]` / `[IMPACT]` / `[STATUS: pending-approval]`
+---
 
-## Domain Tagging
+## Directory Map
 
-Every piece of knowledge gets a domain:
-- `work` — Company-specific (exportable on departure)
-- `personal` — Your property forever
-- `transferable` — Professional skills portable across jobs
+```
+pai-os/
+├── CLAUDE.md                ← THIS FILE (directive-first; Session Protocol on top)
+├── PLAN.md                  ← Phased execution roadmap
+├── rules/                   ← Always-on behavioral constraints
+│   ├── common/              ← System-level rules (immutable)
+│   ├── personal/            ← User-level preferences (your call)
+│   └── work/                ← Company-specific rules (if applicable)
+├── hooks/                   ← Event-driven session automation
+├── commands/                ← Slash commands (/plan, /verify, /learn, etc.)
+├── contexts/                ← Mode-switching for different work types
+├── skills/                  ← Reusable instruction sets (Level 1)
+├── agents/                  ← Specialized sub-agents (Level 2)
+├── frameworks/              ← Multi-agent orchestrators (Level 3)
+├── knowledge/               ← Knowledge graph + changelog
+├── archive/                 ← Decommissioned content (referenceable)
+├── personal/                ← Personal projects, values, identity
+└── work/                    ← Work context (if applicable)
+```
 
-## Confidence Scoring
+## Projects
 
-When making claims about data or relationships:
-- **0.80+** HIGH — Confirmed by multiple sources. Use in external materials.
-- **0.60-0.79** MEDIUM — Inferred from public data. Use with hedging.
-- **<0.60** LOW — Assumption or estimate. Flag for validation.
+<!-- List your active projects here. Each project should have its own CLAUDE.md + CHANGELOG.md -->
 
-Downstream systems cannot claim higher confidence than their inputs.
+- (none yet — add your first project and document it here)
+
+## Frameworks
+
+A framework is multiple agents under one orchestrator. Your PAIOS ships with one starter framework:
+
+- **Entourage** (`frameworks/entourage/`) — Chief of Staff + Scout + Strategist. Personal orchestration layer. Use as a template for building your own frameworks.
+
+See `docs/ADDING-FRAMEWORKS.md` for how to add more.
+
+## Rules (Behavioral Constraints)
+
+Rules are always-on. Split into tiers by ownership:
+
+- **common/** — System-level rules (anti-fade-out, blast-radius, security, changelog protocol). Don't edit without a good reason.
+- **personal/** — Your preferences (communication style, model routing, voice). Yours to tune.
+- **work/** — Company-specific rules (if you have any). Stays with the company if you leave.
+
+See `docs/ADDING-RULES.md` to add a new rule.
+
+## Knowledge
+
+- `knowledge/changelog.md` — Every meaningful change logged with Why
+- `knowledge/adrs/` — Architecture Decision Records
+- `knowledge/graph/` — Knowledge graph data (if using Graphiti / FalkorDB)
+
+## Next Action
+
+<!-- Claude Code: read identity/next-session.md for current next action -->
+
+See `identity/next-session.md` for the current <2hr next action.
